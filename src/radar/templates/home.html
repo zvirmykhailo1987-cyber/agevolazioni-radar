@@ -64,13 +64,13 @@
     <li class="row">
       <div>
         <a class="title" href="/incentivo/{{ i.incentive_id }}">{{ i.name }}</a>
-        <p class="muted small">{{ i.source }}{% if i.sources|length > 1 %} · +{{ i.sources|length - 1 }} {{ 'atto' if i.sources|length == 2 else 'atti' }} successivi{% endif %}{% if i.hire_from or i.hire_to %} · assunzioni {{ i.hire_from | fmt if i.hire_from else '…' }} – {{ i.hire_to | fmt if i.hire_to else '…' }}{% endif %}</p>
+        <p class="muted small">{{ i.source }}{% if i.sources|length > 1 %} · +{{ i.sources|length - 1 }} {{ 'atto successivo' if i.sources|length == 2 else 'atti successivi' }}{% endif %}{% if i.hire_from or i.hire_to %} · assunzioni {{ i.hire_from | fmt if i.hire_from else '…' }} – {{ i.hire_to | fmt if i.hire_to else '…' }}{% endif %}</p>
       </div>
       <div class="badges" aria-label="Campi">
         {% if i.differences %}<span class="b warn">{{ i.differences }} {{ 'differenza' if i.differences == 1 else 'differenze' }} da decidere</span>{% endif %}
-        <span class="b ok">{{ i.fields.verified }} verificati</span>
-        {% if i.fields.unverified %}<span class="b bad">{{ i.fields.unverified }} scartati</span>{% endif %}
-        <span class="b off">{{ i.fields.absent }} non indicati</span>
+        <span class="b ok">{{ i.fields.verified }} {{ 'verificato' if i.fields.verified == 1 else 'verificati' }}</span>
+        {% if i.fields.unverified %}<span class="b bad">{{ i.fields.unverified }} {{ 'scartato' if i.fields.unverified == 1 else 'scartati' }}</span>{% endif %}
+        <span class="b off">{{ i.fields.absent }} {{ 'non indicato' if i.fields.absent == 1 else 'non indicati' }}</span>
       </div>
     </li>
   {% endfor %}

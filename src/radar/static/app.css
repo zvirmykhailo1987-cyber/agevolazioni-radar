@@ -311,6 +311,9 @@ button.link:hover { color: var(--text); filter: none; }
 .evidence[open] > summary, .attest[open] > summary { border-bottom: 1px solid var(--line); }
 .evidence .checks { margin: 0; }
 .attest ul { margin: var(--s3) 0; padding-left: var(--s5); display: grid; gap: 4px; color: var(--muted); }
+.fields td.value .conds { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-weight: 400; }
+.fields td.value .conds li { line-height: 1.35; }
+.fields td.value .conds .b { margin-right: 2px; }
 .decide { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: end; margin-top: var(--s4); padding-top: var(--s4); border-top: 1px dashed var(--line-strong); }
 .decision-note { font-size: 0.85rem; color: var(--muted); margin: var(--s2) 0 0; }
 
@@ -350,7 +353,7 @@ button.link:hover { color: var(--text); filter: none; }
 @media (max-width: 720px) {
   .wrap { padding: 0 var(--s4); }
   main { padding-top: var(--s6); }
-  nav { flex-wrap: nowrap; overflow-x: auto; width: 100%; margin: 0 calc(-1 * var(--s4)); padding: 0 var(--s4) var(--s2); scrollbar-width: none; }
+  nav { flex-wrap: nowrap; overflow-x: auto; width: 100%; margin: 0 calc(-1 * var(--s4)); padding: 0 var(--s4) var(--s2); scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 46px), transparent calc(100% - 4px)); mask-image: linear-gradient(to right, #000 calc(100% - 46px), transparent calc(100% - 4px)); }
   nav a, nav button.link { white-space: nowrap; }
   .top-in { gap: var(--s2); padding-top: var(--s2); }
   .cards { grid-template-columns: minmax(0, 1fr); }

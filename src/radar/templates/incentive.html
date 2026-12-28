@@ -2,7 +2,7 @@
 {% import "_macros.html" as m %}
 {% block title %}{{ rule.name }} · Agevolazioni Radar{% endblock %}
 {% block content %}
-<p class="crumb"><a href="/catalogo">Catalogo</a> <span aria-hidden="true">/</span> {{ rule.incentive_id }}</p>
+<p class="crumb"><a href="/catalogo">Catalogo</a> <span aria-hidden="true">/</span> {{ rule.name }}</p>
 <p class="eyebrow">Regola consolidata dagli atti INPS</p>
 <h1>{{ rule.name }}</h1>
 <p class="muted">Introdotto da <a href="{{ meta.url }}" rel="noopener" target="_blank">{{ meta.label }}</a>{% if meta.sources|length > 1 %} · aggiornato da {% for s in meta.sources[1:] %}<a href="{{ s.url }}" rel="noopener" target="_blank">{{ s.doc_type }} n. {{ s.number }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}</p>
@@ -28,7 +28,7 @@
   {% for r in rows %}
     <tr class="st-{{ r.status }}">
       <th scope="row">{{ r.label }}</th>
-      <td class="value">{% if r.value is none %}<span class="muted">—</span>{% else %}{{ r.value | fmt }}{% endif %}</td>
+      <td class="value">{% if r.value is none %}<span class="muted">—</span>{% elif r.value is iterable and r.value is not string and r.value and r.value[0] is mapping %}<ul class="conds" aria-label="Altre condizioni">{% for cond in r.value %}<li><span class="b ghost">{{ cond.applies_to }}</span> {{ cond.text }}</li>{% endfor %}</ul>{% else %}{{ r.value | fmt }}{% endif %}</td>
       <td><span class="b {{ {'verified':'ok','unverified':'bad','absent':'off'}[r.status] }}">{{ {'verified':'verificato','unverified':'scartato','absent':'non indicato'}[r.status] }}</span></td>
       <td>{% if r.citation %}{{ m.source(r.citation.quote, r.citation.anchor, 'src flush') }}{% endif %}</td>
       <td>{% set s = meta.field_sources.get(r.field) %}{% if s %}<a href="{{ s.url }}" rel="noopener" target="_blank" class="small nowrap">{{ s.short }}</a>{% endif %}</td>

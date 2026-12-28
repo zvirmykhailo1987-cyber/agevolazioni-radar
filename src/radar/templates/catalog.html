@@ -25,7 +25,7 @@
       <span class="b {{ {'attiva':'ok','scaduta':'off','futura':'ok','da verificare':'off'}[i.status] }}">{{ 'periodo non indicato' if i.status == 'da verificare' else i.status }}</span>
       <span class="b ghost">{{ i.group }}</span>
       {% if i.differences %}<span class="b warn">{{ i.differences }} {{ 'differenza' if i.differences == 1 else 'differenze' }} da decidere</span>{% endif %}
-      <span class="b met">{{ i.fields.verified }} campi verificati</span>
+      <span class="b met">{{ i.fields.verified }} {{ 'campo verificato' if i.fields.verified == 1 else 'campi verificati' }}</span>
     </div>
   </li>
 {% endfor %}

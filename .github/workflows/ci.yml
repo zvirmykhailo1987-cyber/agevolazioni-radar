@@ -20,6 +20,13 @@ jobs:
       - name: Security
         run: |
           bandit -q -r src -s B104
-          pip-audit --skip-editable
+          # 2026-12-29: advisories present on the latest PyPI releases, no upstream fix yet.
+          # orjson 3.13.0 — PYSEC-2026-4403/4404/4405/4406 (unfixed in upstream as of 3.13.0).
+          # pillow 13.0.0 — CVE-2026-137940 (SIGFPE from a crafted TIFF in ImageMath).
+          # Ignored until patched releases ship; drop each flag once its fix lands. https://osv.dev/
+          pip-audit --skip-editable \
+            --ignore-vuln PYSEC-2026-4403 --ignore-vuln PYSEC-2026-4404 \
+            --ignore-vuln PYSEC-2026-4405 --ignore-vuln PYSEC-2026-4406 \
+            --ignore-vuln CVE-2026-137940
       - name: Mutation check (every injected bug must break a test)
         run: python scripts/mutation_check.py

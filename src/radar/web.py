@@ -39,6 +39,23 @@ ROOT = HOME
 templates = Jinja2Templates(directory=str(HERE / "templates"))
 
 
+def _asset_version() -> str:
+    """Content hash of static CSS/JS, used as `?v=` on their links.
+
+    Keyed by file bytes, not mtime: the URL changes only when the content
+    changes, so a returning visitor never keeps a stale stylesheet, yet an
+    unchanged file keeps the same URL across rebuilds (an mtime stamp would
+    shift on every rebuild and defeat long-term caching)."""
+    h = hashlib.sha256()
+    for f in sorted((HERE / "static").rglob("*")):
+        if f.is_file() and f.suffix in (".css", ".js"):
+            h.update(f.read_bytes())
+    return h.hexdigest()[:12]
+
+
+templates.env.globals["asset_v"] = _asset_version()
+
+
 def fmt_value(v: Any) -> str:
     """Human formatting for rule values in the Italian UI."""
     if v is True:
@@ -306,6 +323,10 @@ def create_app(store: Store | None = None, llm: Answerer | None = None, state: A
             "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; "
             "frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
         )
+        # Static assets carry a content-hash `?v=`, so a one-year immutable cache
+        # is safe: when a file changes its URL changes, and the browser refetches.
+        if request.url.path.startswith("/static/"):
+            resp.headers["Cache-Control"] = "public, max-age=31536000, immutable"
         return resp
 
     def user_of(request: Request) -> dict[str, Any] | None:
